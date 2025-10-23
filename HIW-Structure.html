@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="Furnishing.css">
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <ul class="navbar">
+        <li>CGNAT - </li>
+        <li><a href="main-structure.html">Home</a></li>
+        <li><a href="WIT-Structure.html">What is it?</a></li>
+        <li><a href="HIW-Structure.html">How does it work?</a></li>
+        <li><a href="Development-Structure.html">Development History</a></li>
+        <li><a href="Definitions-Structure.html">Definitions</a></li>
+    </ul>
+    <h1>How a CGNAT works</h1>
+    <div>
+        <ul>
+            <li>
+                1 - Customer Network (LAN)
+                <p>
+                    At home or in a business, your router assigns private IP addresses (e.g., 192.168.1.x).
+                    When your device accesses the Internet, your router performs NAT—translating the private
+                    IP to another intermediate IP in a special range (usually 100.64.0.0/10).
+                </p>
+            </li>
+            <li>
+                2 - ISP Core network (CGNAT)
+                <p>
+                    The ISP receives traffic with these intermediate addresses.
+                    The CGNAT gateway maps these to a shared public IPv4 address with a unique port number.
+                </p>
+            </li>
+            <li>
+                3 - Connection to the Internet
+                <p>
+                    From the outside, multiple customers appear to share the same public IP
+                    but are distinguished by different source port numbers.
+                    The CGNAT device keeps a translation table to track each flow.
+                </p>
+            </li>
+            <li>
+                4 - Response Handling
+                <p>
+                    Responses from external servers go back to the public IP and port.
+                    CGNAT uses its table to route the reply to the correct customer.
+                </p>
+            </li>
+        </ul>
+    </div>
+    <div>
+        <h2>Technical Characteristics</h2>
+        <p>The IP range used for CGNAT's are reserved and are 100.64.0.0/10.</p>
+        <p>Translation tables are used to map internal addressed and ports to public ip and port combinations</p>
+        <p>Nat types often are symmetric NAT which limits some peer to peer applications</p>
+    </div>
+    <footer>
+        <p>2025 CGNAT Informational Site — Created by Maykit
+        <p>
+            <a href="main-structure.html">Home</a> |
+            <a href="WIT-Structure.html">What is it?</a> |
+            <a href="HIW-Structure.html">How it works</a> |
+            <a href="Development-Structure.html">Development</a> |
+            <a href="Definitions-Structure.html">Definitions</a>
+        </p>
+    </footer>
+</body>
+</html>
